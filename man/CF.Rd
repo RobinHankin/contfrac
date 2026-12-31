@@ -51,7 +51,7 @@ GCF(a, b, b0=0, finite = FALSE, tol=0)
   irrespective of the value of \code{finite}.
   
 }
-\seealso{\code{\link{convergents}}}
+\seealso{\code{\link{convergents}}, \code{\link[base:funprog]{Reduce}}}
 \examples{
 
 phi <- (sqrt(5)+1) / 2
@@ -72,9 +72,13 @@ as_cf(pi)
 as_cf(exp(1),25)    # OK up to element 21 (which should be 14)
 
   # Some convergents of pi:
-  jj <- convergents(c(3,7,15,1,292))
+  a <- c(3,7,15,1,292)
+  jj <- convergents(a)
   jj$A / jj$B - pi
 
+  # Evaluate the last convergent from right to left, as in ?Reduce:
+  from_right <- Reduce(function(u, v) u + 1/v, a, right = TRUE)
+  all.equal(from_right, CF(a, finite = TRUE))
 
   # An identity of Euler's:
   jj <- GCF(a = seq(from=2, by=2, len=30), b = seq(from=3, by=2, len=30), b0=1) 
